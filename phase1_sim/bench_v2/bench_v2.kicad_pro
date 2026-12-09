@@ -425,7 +425,7 @@
         "uuid": "ac348e07-4537-49e5-8ff6-bc6167a7d51a"
       }
     ],
-    "used_designators": "U1-8,L1-3,#PWR1-33,R1-31,#FLG1-7,C1-42,FB1,Q1-3,D1-3",
+    "used_designators": "U1-10,U12,#PWR1-80,#PWR87,L1-3,R1-52,#FLG1-10,C1-65,C67,FB1,Q1-9,D1-4,D7,J1-4,SW1-3",
     "variants": []
   },
   "sheets": [
@@ -452,6 +452,10 @@
     [
       "daeb5a70-03ea-40fc-a5a2-30656a351942",
       "Protection"
+    ],
+    [
+      "5ca2cc66-f44f-4bb3-bfc3-8f5f77db3346",
+      "USB_Isolated sheet"
     ]
   ],
   "text_variables": {},

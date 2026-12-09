@@ -52,6 +52,52 @@
 		)
 	)
 	(sheet
+		(at 97.79 86.36)
+		(size 69.85 35.56)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0)
+		)
+		(uuid "5ca2cc66-f44f-4bb3-bfc3-8f5f77db3346")
+		(property "Sheetname" "USB_Isolated sheet"
+			(at 97.79 85.6484 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "usb_isolated.kicad_sch"
+			(at 97.79 122.5046 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(instances
+			(project "bench_v2"
+				(path "/ac348e07-4537-49e5-8ff6-bc6167a7d51a"
+					(page "7")
+				)
+			)
+		)
+	)
+	(sheet
 		(at 20.32 25.4)
 		(size 64.77 34.29)
 		(exclude_from_sim no)
@@ -144,7 +190,7 @@
 		)
 	)
 	(sheet
-		(at 101.6 87.63)
+		(at 179.07 86.36)
 		(size 66.04 35.56)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -160,7 +206,7 @@
 		)
 		(uuid "daeb5a70-03ea-40fc-a5a2-30656a351942")
 		(property "Sheetname" "Protection"
-			(at 101.6 86.9184 0)
+			(at 179.07 85.6484 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -171,7 +217,7 @@
 			)
 		)
 		(property "Sheetfile" "protection.kicad_sch"
-			(at 101.6 123.7746 0)
+			(at 179.07 122.5046 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
