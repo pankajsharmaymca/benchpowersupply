@@ -4855,7 +4855,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "100nf50v"
+		(property "Value" "100nf100v"
 			(at 227.33 114.2999 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4866,7 +4866,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
+		(property "Footprint" "Capacitor_SMD:C_0805_2012Metric"
 			(at 224.4852 116.84 0)
 			(hide yes)
 			(show_name no)
@@ -5428,7 +5428,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "10uf50v"
+		(property "Value" "10uf100v"
 			(at 215.9 90.1699 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5439,7 +5439,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Capacitor_SMD:C_1206_3216Metric"
+		(property "Footprint" "Capacitor_SMD:C_1210_3225Metric"
 			(at 213.0552 92.71 0)
 			(hide yes)
 			(show_name no)
@@ -5681,7 +5681,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "10uf50v"
+		(property "Value" "10uf100v"
 			(at 212.09 83.8199 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5692,7 +5692,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Capacitor_SMD:C_1206_3216Metric"
+		(property "Footprint" "Capacitor_SMD:C_1210_3225Metric"
 			(at 209.2452 86.36 0)
 			(hide yes)
 			(show_name no)
@@ -6000,7 +6000,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "10uf50v"
+		(property "Value" "10uf100v"
 			(at 219.71 97.7899 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6011,7 +6011,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Capacitor_SMD:C_1206_3216Metric"
+		(property "Footprint" "Capacitor_SMD:C_1210_3225Metric"
 			(at 216.8652 100.33 0)
 			(hide yes)
 			(show_name no)
@@ -6489,7 +6489,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "10uf50v"
+		(property "Value" "10uf100v"
 			(at 208.28 74.9299 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6500,7 +6500,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Capacitor_SMD:C_1206_3216Metric"
+		(property "Footprint" "Capacitor_SMD:C_1210_3225Metric"
 			(at 205.4352 77.47 0)
 			(hide yes)
 			(show_name no)
