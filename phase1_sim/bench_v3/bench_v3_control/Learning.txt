@@ -1,0 +1,314 @@
+what is pull up register?
+pull up register is basically used on digital pin and communication lines where we need stable signal. either high or low
+
+
+if we have a input pin on any IC. there is a chance that it can take random electrical noise as the input pin can become a reciving antenna. 
+Sorrounding noise can be capatured by the pin and IC can become erraticly wrong.
+So in that we use register of 10kohm or 1kohm.
+
+we will 
+
+			VDD( 5v)
+			|
+			|----Resistor (10k or 1k ohm ) 
+	switch  |
+    --   -------------------------input pin 
+	|
+	|
+	GND
+		
+input pin will recieve 5v as there will be no voltage drop across resistor because the current is not flowing thru the digital pin. voltage only drop when current flows thru it.  V = I*R. 
+when the switch is on , the current flow from the VDD to the GND(shortcircuit ) . input pin will recieve 0V.
+
+
+There are two scenarios as how to uuse pull up resistor?
+1) suppose there is a stray wire or motor running whose magnetic field keep on changing. due to that it can induce current in the input pin.( it can pull electrons or push electrons ).
+for 100kohm
+V = I*R , suppose they induce 0.000003A * 100kohm = 3.0V drop across 100kohm resistor 5v drop to 2v
+for 10kohm 
+V= 0.3v drop 
+
+so we will think we can use 1kohm low resistance 
+
+2) but low resistance has its own trade off as well. what if when the switch is on. in case of low resistance more current will flow and put the load the power supply.
+V =IR => I = v/r = 5/1kohm = .005A = 5millamp
+at 10kohm   at I = 5/10kohm = .5milliAmp
+
+Hence intermediately we can use 10kohm
+
+2) pfc
+3) bleeder resistor
+
+
+
+why do we need USB -C in power supply ?
+1) to update the firmware 2) to read the voltage/current  3) to update/set the CC and CV value 4) logging 5) calibration.
+
+USB -C 
+we are using .
+its a 16pin IC used for the USB-C type connector , the protocol it uses it USB2.0 ( USB 2.0 uses max speed upto 480mbps).its uses less wire compare to the USB3.0
+only 11 pins are showing in the kicad for this. because rest of the pin are behind vbus and gnd.if you edit the symbol you will see. there is no point to showing duplicate pins thats why.
+
+View of USBC pin female.
+ ROW A -  A1:GND , A4:VBUS , A5: CC1 , A6: D+ , A7: D- , A8: SBU1 , A9:VBUS , A12:GND
+ ROW B -  B12:GND , B9: VBUS , B8: SBU2 , B7: D- , B6: D+ , B5: CC2 , B4: VBUS , B1: GND 
+
+USBC male -
+		GND , VBUS , CC1 , D+, D- , SBU1 , VBUS , GND
+		GND , VBUS , - , -  , - , - , VBUS , GND
+		in case of male only VBUS and GND are both on up and down only.
+
+it consist of 
+VBUS - its uses 5v basically its used for the control chip to wake so that communication start.
+GND - PC ground /earth.
+CC1, CC2 - configuration channel1 
+SBU -  sideband use  - used for audio and video 
+SH- shield 
+D+ , D- - data lines
+
+CC1 and CC2  are connected seperatly to the 5.5kohm pull down resistor to GND.  its basically used for the handskae , it helps in detect the cable is plugged in and which way its flipped and negotiate power how much voltage is to be send.
+Initially , the power pins are at 0v, CC1 and cC2 do the intital talking before any power flows.
+
+inside the cable we have Resistor Rp which connects to the CC1 pin which attach to the Rd resistor of the USB-C . this acts as a voltage divider , hence voltage droped intially 5v was flowing form the cable which will drop to 3v something ( suppose 2v drop).
+adapter knows the usb has been connected .
+
+there is dedicated usb power delivery controll chips on both side which communicate each other as how much power need to be delivered.
+
+Adapter advertise that it can provide these power rating by chaning Rp value ( 500ma, 5v @1amp , 5v@2amp etc ).
+Sink never changes the Rd value , know it requires that much power , it tells the adapater to send the me that much power.
+
+Adapter send the power of VBus from 5v to say 10v@2amp.
+some STM32 chips have the Powerdelivery chip as well.
+
+
+
+
+
+1) USBLC6-2SC6 is a transient voltage suppresor ( TVS ) diode array designed to protect usb2.0 interface from electrostatic discharge( ESD) spikes without slowing down or distorting high speed data. 
+it acts a pressure relief valve between usb port and main controller.
+it consists of 4 diodes and 1 zener/TVS diode.
+dout+    Dout+
+	  |
+	d1  d2   
+gnd      z1  vbus
+din- d3   d4 dout- 
+
+
+as the esd hit the d+ line . d2 gets enable and z1 reverse bias start as the voltage is higher the zener diode voltage, it allow current to flow to the gnd hence safeguarding the dout. it will also clamp the working voltage at dout+.
+
+suppose we get spike of negative voltage in that case.  d1 pin is at lower voltage and gnd voltage is at higher voltage .  hence d1 will be forward biased. as the current flow forward. it will cancel out the negative voltage. 
+
+similarly if we have spikes on the z1 , the current flow to the gnd. 
+
+ADUM3160- its a 2.kV usb 2.0 digital isolator IC , electrically separte the pc and microcontroller while letting the data line to pass thru.
+
+1)It consists of microtransformer for the data line. it converts the dc signal into pulses and pushes into the left side of the transformer due to change in magnetic filed current flows in the secondary and voltage is generated.
+we are using adum chip to seperated the Ground otherwise shortcircuit can happen.  out-/gnd on the microcontroller size is the neutral where the current goes back into.  but in case of pc side GND is the earth not neutral. if we use same for both then the current will from the micrcontroller side sort to the gnd of the pc side which is direct short circuit.
+2) automatic direction sensing. it can automatically knows which direction the packet are moving to. USB is a half duplex communication that means at a time one way communication happens either pc side will send packet or a microcontroller will send at a time.which ever send first ADUM knows the side want to communicate it will open the oposite side gate and packet will travel.
+
+
+
+
+
+PN Junction-
+How pn junciton works.
+P type semiconductor is which has more holes.  Like silicon + boron   silion shell ( k = 2, L = 8 , M=4 )  and boron ( k = 2, L =3 ) .
+
+when silicon and boron atoms combines their valance electrons ( 4,  3) make covalent bond ( single bond require 2 electrons ) and one hole is created ( hole is nothing but place left which electron can ocuppy ). however the semiconductor is stable.
+
+N type semiconductor is which has extra electron .  like silicon + phosphorus  silicon shell ( 2,8,4 ) and phosphorus ( 2,8,5) 
+when both combines there valcen electrons also make covalnet bond but left with one extra electron. they are also electrically neutral ( because proton 
+
+what is electrical neutrality ( proton has positive charge and electrons has negative charge ) an atom is neutral when both proton and electrons counts are same ) as the charge cancel out each other . if at any time the atom gains or loses electrons , its become an ion ( positive charge ) as the count doesnt match of proton and electron.
+for Eg- H+ , hydrogen losing one electron . Na+ , sodium losing one electron., K+,Mg+
+
+Neutron has no charge so it doesn participate in the electrical charge of the atom.
+Atomic mass = number of proton + no of neutron.
+no of neutron = Am - No of P
+
+what are isotopes?
+isotopes are those which have different neutrons. 
+
+for eg:- Hydrogen has 1 electron 1 proton and 0 neutron.
+C-12 , has 6electron , 6 proton , 6 neutron 
+C-14 , has 6 electron , 6 proton , 8 neutron 
+
+for heavier eleement , no of neutrons keeps on increaseing so that nucleus remain stable.
+* 92 U-238 is the naturally occuring uranium . electron = 92 , proton = 92 , neutron = 238-92 =  146, stable dont split. Convert to 94Plutonium - 239 ( used as nuclear fuel ) , not naturally occuring 94 Plutonium -244.
+
+U-238 in nuclear reactor aborbs one neutron to have 147 neutron in its nucleus and become U-239 , this isotope is very unstable.
+it goes into two beta decay. 
+what is beta-decay( beta minus decay ) . beta particle means electron. Releaseing of one electron is beta-decay
+
+U-239 one neutron converts into 1proton+ 1 electron , so number of neutron becomes 146 and protons become = 93 its become neptunium-239. as proton are more than electron by 1 .  it ejects 1 electron  to become electrically stable.
+Neptunium-239 one neturon converts into 1 proton + 1 electron again , neutron = 145 , proton = 94 , ti become plutonium-239. and release one more electron . 
+
+why 1 neutorn converts into 1 proton and 1 electron .
+neutron,protons  are made up quarks and electrons are fundamentally independent particle.
+neturon are made up of 3 quarks binded by the gluons.
+upquark has 2/3 charge , downquark has -1/3 charge.
+neutron 1 upquark 2downquarks , total charge = 2/3 - 2/3 = 0
+proton  2up  + 1 down , total = 4/3 - 1/3 = +1 positive charge.
+
+the quark flip- in an unstable nucleus , one down quark changes to upquark  , as neutron has now 2upquarks and 1 downquark it becomes proton. In physics , electrical charge cannot come from nowhere , before , the neutron was 0 charge and after , proton has +1 charge. to keeps the maths equal, the quark flip releases a temporary carier partical called W- boson. almost instantly W-release -1 electron and antineutrino 
+
+this is the electron which is being ejected not the orbital electrons. hence the orbital electron count remains the same of 92..
+
+Now as the netcharge on the atom is +positive charge , it takes 1 electron from the sourrounding nuclear chamber to become electrically stable. Hence become 94plutonium-239.
+
+
+
+
+* 92 U-235 , same P and Eelectron , neutron = 143 . most fissile
+* 92 U-234 , same P and E , neutron = 142 
+
+Element identity is determined by the number of protons in its nucleus. if the proton increase by 1  it changes to next element, it doesnmatter on the number of electron. HOLY LORD MOTHER OF GOD. this is new.
+
+
+so now when ptype semiconductor is combined with n type semiconductor . what will happen.
+
+Initially, both the N-type and P-type semiconductors are electrically neutral. At the junction, free electrons from the N-type move across to fill the holes in the P-type, canceling each other out. Because the N-side loses electrons, it leaves behind positively charged atoms (ions), while the P-side gains electrons and becomes negatively charged. This leaves no free charge carriers in the middle and creates an electric field from positive to negative that blocks any more electrons from crossing.
+
+In diode, without external voltage , the barrier voltage is 0.7v.  when i apply the exteranl voltage in forward bias ( + to p type and -ve to the n type ). the + push the holes and -ve push the electron towards the gate and barrier become small. after 0.7v current flows rapidly .  in case of reverse bias, the depletion layers become thick untill the voltage become so high the diode breaks down and all current pass.
+
+what happen at the breakdown voltage.
+in case of normal diode.  as we increase the voltage. the speed of free electron increase bombard the atom lattice and knock the lattic electrons and which in turn bombard more and more free electron.
+in case of zener diode , as we increase the voltage. the depletion layer is thin, ( as the zener diode is heavily doped with doping element , the depletion layer is small as more electrons and holes pass thru it , creating strong electric field and reduce depletion layer required to maintain 0.7v ). as the layer is thin and heavily doping reverse bias works current flow in the reverse direction as well and help  the circuit in ESD spikes.
+
+For large spikes we use TVS diode ( transient voltage suppression ) diode , is used for the protect the controller from high electrostatic charge.
+
+its similar to zener diode but has large crosssectional area so that on high spikes it doesnt heat up. very low response time. 
+
+
+
+
+
+
+---------------------------------------------------------------------------------
+
+we need to check how much voltage is accross the terminal. we need to pass that to the mcu which in tern tells whats happening.
+
+
+
+Across the terminal           Supply
+About 0V                 Turn on normally
+
+Little voltage less than set voltage       Turn on normally
+
+Higher than your setting voltage           Ask first "Terminally voltage > set voltage " Turn on anyway?
+but less than 30
+
+Above 30v Turn off ( MCU show - External voltage too high )
+Negative MCU show - REFUSED
+
+
+for the protection , we need to get the voltage at the terminal first " pass that to MCU which will tells us what need to be done according to the above case.
+
+how to pass the voltage to the MCU. MCU cant read more than 2.9 volt at the pin. so first we need voltage divider to reduce the voltage.
+
+
+
+POWER FLOWS -> 36v -> BUCK -> VOUT_BUCK -> shunt -> OUT_POS -> SWITCH -> OUT_TERM
+
+
+
+1) VOltage divider
+
+OUT_TERM - R(680K )  - to the MCU
+			|
+			R(47K) - GND
+       
+
+
+I =  Vt / 727K
+
+Vmcu = Vt * 47/727k  =  Vt * 0.064
+
+Voltage at terminal           V at mcu
+0 0
+1 0.064
+12v 0.78v
+
+30v 2.33v
+Current = V/R = 30/727k = 0.041A
+
+what is battery is reveresed?
+
+OUT_TERM = -12v
+
+Vmcu = -12 * 0.064 = -0.78v , mcu pin cant read it. it will be zero. now what i want is mcu should read -30 to 30volt . so we need to change the range 0 mcu should be -30 and 2.9/2 = 1.45 mcu to be 0  and  
+[-30 , 0 , 30 ]
+[0 , 1.49, 2.99 ]
+that means when nothing is connected we should get 1.49 volt.  that means we need pull up resistor when positive voltage. and pull down when we have negative voltage.
+
+
+add 3.3v with 75k resistore to pull up
+
+       3.3v -
+			| R 75k
+			|
+OUT_TERM - R(680K )  - to the MCU
+			|
+			R(47K) - GND
+
+
+
+when nothing is connected out_term at 0V. OUT_TERM acts as gnd and 680k and 47k are in parallel.  there total resistance of both is   1/Rtotal = 1/R1 + 1/r2 ( as Itotal = I1+ I2 ) = 43.96k
+
+Aagain this act as a voltage divider
+Vmcu = 3.3 * 43.96k / 75 + 43.96 =  1.22V at nothing connected
+
+
+now Vt is connected.
+now put 3.3 v as zero and calculate again.  we are adding two push one is from the out_term as zero and other is 3.3v as zero.
+75K AND 47K are side by side = 75*47 / 75+47 = 28.9k
+
+vt --r680k -- v 
+			| 28.9k
+			
+V = 0.408Vt 
+total push together = 1.22 + 0.408Vt
+
+-30v   1.22-1.22 = 0 
+0v      1.22
+30v      2.44v
+
+Now the MCU can tell them apart:
+
+About 1.22 V → nothing there.
+Above 1.22 V → positive voltage on the terminals.
+Below 1.22 V → "REVERSED!"
+
+
+
+
+NTC-
+Part 1: what an NTC is
+
+NTC = Negative Temperature Coefficient. It's a resistor whose value goes down as it gets hotter:
+
+at 25 °C: 10k;
+hotter: fewer kΩ;
+colder: more kΩ.
+
+Think of it as a thermometer that speaks in ohms.
+
+Part 2: turning ohms into a voltage (a divider again)
+
+R53 (fixed, 10k) and TH1 (changing) form the same divider as in Part 1 of the terminal sensing. The MCU reads the voltage across the NTC:
+
+TEMP_SENSE = 3.3 × R_NTC ÷ (10k + R_NTC)
+
+At 25 °C (NTC = 10k): 3.3 × 10 ÷ (10 + 10) = 1.65 V, exactly half.
+
+How much the NTC changes with temperature (the standard formula for a B = 3950 NTC):
+
+Temperature	NTC value	TEMP_SENSE
+0 °C	33.6k	3.3 × 33.6 ÷ 43.6 = 2.54 V
+25 °C	10.0k	1.65 V
+50 °C	3.59k	3.3 × 3.59 ÷ 13.59 = 0.87 V
+75 °C	1.49k	0.43 V
+90 °C	0.93k	0.28 V → the firmware switches the output OFF
+100 °C	0.70k	0.22 V
+
+
