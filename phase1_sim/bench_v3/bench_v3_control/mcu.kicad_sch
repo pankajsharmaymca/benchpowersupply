@@ -10452,7 +10452,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Diode_SMD:D_SOD-123"
+		(property "Footprint" "LED_THT:LED_D3.0mm"
 			(at 142.24 111.76 0)
 			(hide yes)
 			(show_name no)
