@@ -1,0 +1,7 @@
+(version 1)
+(rule "U5 fine-pitch pins"
+	(constraint clearance (min 0.15mm))
+	(condition "A.intersectsCourtyard('U5') && B.intersectsCourtyard('U5')"))
+(rule "U2 exposed pad to pins"
+	(constraint clearance (min 0.15mm))
+	(condition "A.intersectsCourtyard('U2') && B.intersectsCourtyard('U2')"))

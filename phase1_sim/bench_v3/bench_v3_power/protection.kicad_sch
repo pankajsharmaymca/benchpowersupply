@@ -4228,6 +4228,12 @@
 		(uuid "07dfc22d-48df-4424-a2a6-6c4eee4acec4")
 	)
 	(junction
+		(at 185.42 153.67)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "0a0c1620-40ad-48ee-a499-39bd633d307d")
+	)
+	(junction
 		(at 69.85 132.08)
 		(diameter 0)
 		(color 0 0 0 0)
@@ -4328,12 +4334,6 @@
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "a6885fb0-84ca-49db-9794-a48960e29c96")
-	)
-	(junction
-		(at 185.42 153.67)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "b8492bb3-0c0e-42fd-9161-83b58241df62")
 	)
 	(junction
 		(at 204.47 140.97)
@@ -4513,6 +4513,16 @@
 	)
 	(wire
 		(pts
+			(xy 179.07 143.51) (xy 179.07 153.67)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "38af1eeb-5fe5-479e-8c96-57c67494b012")
+	)
+	(wire
+		(pts
 			(xy 218.44 140.97) (xy 231.14 140.97)
 		)
 		(stroke
@@ -4550,6 +4560,16 @@
 			(type default)
 		)
 		(uuid "43eb69d7-4a1e-422b-bca6-693e109710c9")
+	)
+	(wire
+		(pts
+			(xy 179.07 153.67) (xy 185.42 153.67)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "498619ce-ff73-4e6d-a6d8-4a67cb4ae37e")
 	)
 	(wire
 		(pts
@@ -4753,16 +4773,6 @@
 	)
 	(wire
 		(pts
-			(xy 179.07 133.35) (xy 158.75 133.35)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "974e87cf-9c54-4953-bc9c-2d712eb76e12")
-	)
-	(wire
-		(pts
 			(xy 95.25 68.58) (xy 87.63 68.58)
 		)
 		(stroke
@@ -4800,16 +4810,6 @@
 			(type default)
 		)
 		(uuid "9d060b42-5e96-452d-9774-fdd690b89c6b")
-	)
-	(wire
-		(pts
-			(xy 158.75 133.35) (xy 158.75 153.67)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "9de55948-2549-4938-affc-c5369375564e")
 	)
 	(wire
 		(pts
@@ -4933,16 +4933,6 @@
 	)
 	(wire
 		(pts
-			(xy 158.75 153.67) (xy 185.42 153.67)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "b4b1f7f2-ce5c-48ea-bce7-bcb20f7ddc17")
-	)
-	(wire
-		(pts
 			(xy 196.85 90.17) (xy 196.85 95.25)
 		)
 		(stroke
@@ -5010,16 +5000,6 @@
 			(type default)
 		)
 		(uuid "c4c03cab-c48c-47a6-b748-9e05ab2afcf3")
-	)
-	(wire
-		(pts
-			(xy 179.07 138.43) (xy 179.07 133.35)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "c786e531-8b42-4b2c-8785-3d4040db9cc5")
 	)
 	(wire
 		(pts
@@ -5099,7 +5079,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "f7146065-b538-4d38-ac00-aa9f36ca138f")
+		(uuid "f61048fd-c313-42b5-9083-49b38c00689a")
 	)
 	(wire
 		(pts
@@ -6719,7 +6699,7 @@
 	)
 	(symbol
 		(lib_id "Connector_Generic:Conn_01x02")
-		(at 173.99 140.97 180)
+		(at 173.99 143.51 180)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -6730,29 +6710,27 @@
 		(fields_autoplaced yes)
 		(uuid "509c7b8d-04fb-4847-887b-2dda65425d9a")
 		(property "Reference" "J6"
-			(at 171.45 140.9701 0)
+			(at 173.99 134.62 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(justify left)
 			)
 		)
 		(property "Value" "Conn_01x02"
-			(at 171.45 138.4301 0)
+			(at 173.99 137.16 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(justify left)
 			)
 		)
 		(property "Footprint" "Connector_AMASS:AMASS_XT30PW-M_1x02_P2.50mm_Horizontal"
-			(at 173.99 140.97 0)
+			(at 173.99 143.51 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6763,7 +6741,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 173.99 140.97 0)
+			(at 173.99 143.51 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6774,7 +6752,7 @@
 			)
 		)
 		(property "Description" "Generic connector, single row, 01x02, script generated (kicad-library-utils/schlib/autogen/connector/)"
-			(at 173.99 140.97 0)
+			(at 173.99 143.51 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
